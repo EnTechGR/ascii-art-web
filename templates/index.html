@@ -1,24 +1,168 @@
+<!-- templates/index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>ASCII Art Generator</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: monospace;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            width: 80%;
+            height: 80%;
+            padding: 20px;
+        }
+
+        .form-container {
+            width: 45%;
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #00ff00;
+        }
+
+        .ascii-background {
+            width: 45%;
+            background-color: black;
+            color: #00ff00;
+            white-space: pre-wrap;
+            font-size: 1.2em;
+            line-height: 1.5;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #00ff00;
+            overflow: auto;
+            font-family: monospace;
+        }
+
+        label, input, button {
+            display: inline-block;
+            margin: 10px 0;
+            color: #00ff00;
+        }
+
+        /* Larger text area with bold white text */
+        textarea {
+            width: 100%;
+            height: 100px;
+            background-color: black;
+            color: white;
+            font-weight: bold;
+            border: 1px solid #00ff00;
+            font-size: 1.2em;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background-color: #00ff00;
+            border: none;
+            color: black;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #009900;
+        }
+
+        .radio-group {
+            display: inline-block;
+            margin: 5px 0;
+        }
+
+        .radio-group label {
+            margin-right: 10px;
+        }
+
+        pre {
+            font-family: monospace;
+            white-space: pre-wrap;
+            background-color: #111;
+            padding: 20px;
+            color: #00ff00;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #00ff00;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <h1>ASCII Art Generator</h1>
-    <form action="/ascii-art" method="post">
-        <label for="text">Enter text:</label>
-        <input type="text" id="text" name="text" required>
 
-        <p>Select banner:</p>
-        <input type="radio" id="standard" name="banner" value="standard" required>
-        <label for="standard">Standard</label><br>
-        <input type="radio" id="shadow" name="banner" value="shadow">
-        <label for="shadow">Shadow</label><br>
-        <input type="radio" id="thinkertoy" name="banner" value="thinkertoy">
-        <label for="thinkertoy">Thinkertoy</label><br>
+    <div class="container">
+        <div class="form-container">
+            <h1>ASCII Art Generator</h1>
+            <form action="/ascii-art" method="post">
+                <label for="text">Enter text:</label>
+                <textarea id="text" name="text" required></textarea>
 
-        <button type="submit">Generate</button>
-    </form>
+                <p>Select banner:</p>
+                <div class="radio-group">
+                    <input type="radio" id="standard" name="banner" value="standard" required>
+                    <label for="standard">Standard</label>
+
+                    <input type="radio" id="shadow" name="banner" value="shadow">
+                    <label for="shadow">Shadow</label>
+
+                    <input type="radio" id="thinkertoy" name="banner" value="thinkertoy">
+                    <label for="thinkertoy">Thinkertoy</label>
+                </div>
+
+                <button type="submit">Generate</button>
+            </form>
+        </div>
+
+        <div class="ascii-background">
+            ===================================================================
+            }|  No, no, no, MUSTN'T use these:                               |{
+            }|                                                               |{
+            }|  0 NUL|  1 SOH|  2 STX|  3 ETX|  4 EOT|  5 ENQ|  6 ACK|  7 BEL|{
+            }|  8 BS |  9 HT | 10 NL | 11 VT | 12 NP | 13 CR | 14 SO | 15 SI |{
+            }| 16 DLE| 17 DC1| 18 DC2| 19 DC3| 20 DC4| 21 NAK| 22 SYN| 23 ETB|{
+            }| 24 CAN| 25 EM | 26 SUB| 27 ESC| 28 FS | 29 GS | 30 RS | 31 US |{
+            }|       |                                                       |{
+            }|---------------------------------------------------------------|{
+            }| Yes, yes, yes, MUST use these:                                |{
+            }|                                                               |{
+            }| 32 SP | 33  ! | 34  " | 35  # | 36  $ | 37  % | 38  & | 39  ' |{
+            }| 40  ( | 41  ) | 42  * | 43  + | 44  , | 45  - | 46  . | 47  / |{
+            }| 48  0 | 49  1 | 50  2 | 51  3 | 52  4 | 53  5 | 54  6 | 55  7 |{
+            }| 56  8 | 57  9 | 58  : | 59  ; | 60  < | 61  = | 62  > | 63  ? |{
+            }| 64  @ | 65  A | 66  B | 67  C | 68  D | 69  E | 70  F | 71  G |{
+            }| 72  H | 73  I | 74  J | 75  K | 76  L | 77  M | 78  N | 79  O |{
+            }| 80  P | 81  Q | 82  R | 83  S | 84  T | 85  U | 86  V | 87  W |{
+            }| 88  X | 89  Y | 90  Z | 91  [ | 92  \ | 93  ] | 94  ^ | 95  _ |{
+            }| 96  ` | 97  a | 98  b | 99  c |100  d |101  e |102  f |103  g |{
+            }|104  h |105  i |106  j |107  k |108  l |109  m |110  n |111  o |{
+            }|112  p |113  q |114  r |115  s |116  t |117  u |118  v |119  w |{
+            }|120  x |121  y |122  z |123  { |124  | |125  } |126  ~ |       |{
+            }|---------------------------------------------------------------|{
+            }| No, no, no, MUST'NT use this one either:                      |{
+            }|                                                       |127 DEL|{
+            ===================================================================
+        </div>
+    </div>
+
 </body>
 </html>
