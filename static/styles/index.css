@@ -1,0 +1,101 @@
+body {
+    background-color: black;
+    color: #00ff00;
+    font-family: monospace;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    height: 80%;
+    padding: 20px;
+}
+
+.form-container {
+    width: 45%;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #00ff00;
+}
+
+.ascii-background {
+    width: 45%;
+    background-color: black;
+    color: #00ff00;
+    white-space: pre-wrap;
+    font-size: 1.2em;
+    line-height: 1.5;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #00ff00;
+    overflow: auto;
+    font-family: monospace;
+}
+
+label, input, button {
+    display: inline-block;
+    margin: 10px 0;
+    color: #00ff00;
+}
+
+/* Larger text area with bold white text */
+textarea {
+    width: 100%;
+    height: 100px;
+    background-color: black;
+    color: white;
+    font-weight: bold;
+    border: 1px solid #00ff00;
+    font-size: 1.2em;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px;
+    background-color: #00ff00;
+    border: none;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #009900;
+}
+
+.radio-group {
+    display: inline-block;
+    margin: 5px 0;
+}
+
+.radio-group label {
+    margin-right: 10px;
+}
+
+pre {
+    font-family: monospace;
+    white-space: pre-wrap;
+    background-color: #111;
+    padding: 20px;
+    color: #00ff00;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+a {
+    color: #00ff00;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

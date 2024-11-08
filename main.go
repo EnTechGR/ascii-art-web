@@ -10,9 +10,10 @@ import (
 	"strings"
 )
 
-var templates = template.Must(template.ParseFiles("templates/index.html", "templates/result.html"))
+var templates = template.Must(template.ParseFiles("static/index.html", "pages/result.html"))
 
 func main() {
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 	http.HandleFunc("/", homeHandler)
 	http.HandleFunc("/ascii-art", asciiArtHandler)
 	fmt.Println("Server started at http://localhost:8080")
@@ -115,14 +116,14 @@ func getAsciiArtForLetter(file *os.File, letter rune) ([]string, error) {
 
 	line := int(letter)
 	lineFromText := (line-32)*9 + 1
-	
+
 	_, err := file.Seek(0, 0)
 	if err != nil {
 		return nil, err
 	}
 
 	scanner := bufio.NewScanner(file)
-	
+
 	// Skip to the correct starting line
 	for i := 0; i < lineFromText; i++ {
 		if !scanner.Scan() {

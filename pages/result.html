@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ASCII Art Result</title>
+    <link href="static/styles/result.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Return to Home Page Link -->
+    <a href="/" class="return-link">Return to Home Page</a>
+
+    <div class="container">
+        <!-- Form for generating ASCII Art -->
+        <div class="form-container">
+            <h1>ASCII Art Generator</h1>
+            <form action="/ascii-art" method="post">
+                <label for="text">Enter text:</label>
+                <textarea id="text" name="text" required></textarea>
+
+                <p>Select banner:</p>
+                <div class="radio-group">
+                    <input type="radio" id="standard" name="banner" value="standard" required>
+                    <label for="standard">Standard</label>
+
+                    <input type="radio" id="shadow" name="banner" value="shadow">
+                    <label for="shadow">Shadow</label>
+
+                    <input type="radio" id="thinkertoy" name="banner" value="thinkertoy">
+                    <label for="thinkertoy">Thinkertoy</label>
+                </div>
+
+                <button type="submit">Generate</button>
+            </form>
+        </div>
+
+        <!-- Display ASCII Art Result -->
+        <div class="ascii-background">
+            <pre>{{.AsciiArt}}</pre>
+        </div>
+    </div>
+
+</body>
+</html>
