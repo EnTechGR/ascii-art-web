@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ASCII Art Generator</title>
+</head>
+<body>
+    <h1>ASCII Art Generator</h1>
+    <form action="/ascii-art" method="post">
+        <label for="text">Enter text:</label>
+        <input type="text" id="text" name="text" required>
+
+        <p>Select banner:</p>
+        <input type="radio" id="standard" name="banner" value="standard" required>
+        <label for="standard">Standard</label><br>
+        <input type="radio" id="shadow" name="banner" value="shadow">
+        <label for="shadow">Shadow</label><br>
+        <input type="radio" id="thinkertoy" name="banner" value="thinkertoy">
+        <label for="thinkertoy">Thinkertoy</label><br>
+
+        <button type="submit">Generate</button>
+    </form>
+</body>
+</html>
