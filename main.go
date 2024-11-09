@@ -16,9 +16,8 @@ var templates = template.Must(template.ParseFiles("templates/index.html", "templ
 
 func main() {
     // Serve static files from the 'static' directory
-    http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
-	// Restrict access to specific paths
-	
+    http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))	
+    http.Handle("/api/", http.StripPrefix("/api/", http.FileServer(http.Dir("api"))))
 	
 
     // Handle root and form submission routes
