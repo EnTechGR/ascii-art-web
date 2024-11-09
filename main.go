@@ -1,24 +1,30 @@
 package main
 
 import (
-    "bufio"
-    "fmt"
-    "html/template"
-    "log"
-    "net/http"
-    "os"
-    "strings"
+	"bufio"
+	"encoding/json"
+	"fmt"
+	"html/template"
+	"log"
+	"net/http"
+	"os"
+	"strings"
 )
+
 
 var templates = template.Must(template.ParseFiles("templates/index.html", "templates/result.html"))
 
 func main() {
     // Serve static files from the 'static' directory
     http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+	// Restrict access to specific paths
+	
+	
 
     // Handle root and form submission routes
     http.HandleFunc("/", homeHandler)
     http.HandleFunc("/ascii-art", asciiArtHandler)
+	http.HandleFunc("/api/ascii-art", apiAsciiArtHandler)
 
     fmt.Println("Server started at http://localhost:8080")
     log.Fatal(http.ListenAndServe(":8080", nil))
@@ -77,6 +83,54 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
         http.Error(w, "Error rendering result", http.StatusInternalServerError) // 500 Internal Server Error
     }
 }
+
+// Handler for generating ASCII art via API and returning it in JSON format with formatted lines
+func apiAsciiArtHandler(w http.ResponseWriter, r *http.Request) {
+    if r.Method != http.MethodPost {
+        http.Error(w, "Invalid request method", http.StatusMethodNotAllowed) // 405 Method Not Allowed
+        return
+    }
+
+    // Create a struct to hold the incoming JSON data
+    var requestData struct {
+        Text   string `json:"text"`
+        Banner string `json:"banner"`
+    }
+
+    // Parse the JSON request body
+    if err := json.NewDecoder(r.Body).Decode(&requestData); err != nil {
+        http.Error(w, "Invalid JSON", http.StatusBadRequest) // 400 Bad Request
+        return
+    }
+
+    // Check if text or banner are empty
+    if requestData.Text == "" || requestData.Banner == "" {
+        http.Error(w, "Missing text or banner", http.StatusBadRequest) // 400 Bad Request
+        return
+    }
+
+    // Construct the font file path based on the banner
+    fontFile := fmt.Sprintf("banners/%s.txt", requestData.Banner)
+    result, err := printAsciiArt(requestData.Text, fontFile)
+    if err != nil {
+        http.Error(w, fmt.Sprintf("Error generating ASCII art: %v", err), http.StatusInternalServerError) // 500 Internal Server Error
+        return
+    }
+
+    // Create JSON response with each line of ASCII art as a separate item in an array
+    response := struct {
+        AsciiArt []string `json:"ascii_art"`
+    }{
+        AsciiArt: result,
+    }
+
+    // Set content type to JSON and send the response
+    w.Header().Set("Content-Type", "application/json")
+    if err := json.NewEncoder(w).Encode(response); err != nil {
+        http.Error(w, "Error encoding JSON", http.StatusInternalServerError)
+    }
+}
+
 
 // Print ASCII art for the given text and banner
 func printAsciiArt(word string, filename string) ([]string, error) {

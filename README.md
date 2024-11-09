@@ -19,7 +19,19 @@ The server uses Go's net/http package to handle requests. ASCII art generation i
 ## HTTP status codes
 ```
 <curl -i http://localhost:8080/> //Status 200 OK
-<curl -i http://localhost:8080/> //Status 200 OK
+<curl -i http://localhost:8080/gr> //Status 404 Page not found
 <curl -X POST -d "banner=standard" http://localhost:8080/ascii-art -i> //Status 400 Bad Request
 <curl -X POST -d "text=Hello&banner=heroe" http://localhost:8080/ascii-art -i> //Internal Server Error, for unhandled errors.
+```
+
+## API
+- ui
+'''bash
+<http://localhost:8080/static/api.html?text=zcxvxzcv&banner=shadow>
+'''
+- CLI
+```
+curl -X POST -H "Content-Type: application/json" \
+-d '{"text":"asd", "banner":"standard"}' \
+http://localhost:8080/api/ascii-art
 ```
