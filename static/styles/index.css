@@ -3,18 +3,19 @@ body {
     color: #00ff00;
     font-family: monospace;
     margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto; /* Add scrollbar to window instead of components */
 }
+
 
 .container {
     display: flex;
     justify-content: space-between;
     width: 80%;
-    height: 80%;
+    min-height: 800px; /* Set a minimum height */
     padding: 20px;
+    margin: 40px auto; /* Center the container and add some margin */
+    gap: 20px; /* Add space between form and ASCII art */
 }
 
 .form-container {
@@ -23,20 +24,22 @@ body {
     padding: 20px;
     border-radius: 10px;
     border: 1px solid #00ff00;
+    height: fit-content; /* Adjust height to content */
 }
 
 .ascii-background {
     width: 45%;
     background-color: black;
     color: #00ff00;
-    white-space: pre-wrap;
-    font-size: 1.2em;
-    line-height: 1.5;
+    white-space: pre;
+    font-size: 12px; /* Fixed font size */
+    line-height: 1.2;
     padding: 20px;
     border-radius: 10px;
     border: 1px solid #00ff00;
-    overflow: auto;
     font-family: monospace;
+    height: fit-content; /* Adjust height to content */
+    min-width: 600px; /* Minimum width to prevent content deformation */
 }
 
 label, input, button {
@@ -56,6 +59,7 @@ textarea {
     font-size: 1.2em;
     padding: 10px;
     border-radius: 5px;
+    box-sizing: border-box;
 }
 
 button {

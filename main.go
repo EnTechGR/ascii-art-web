@@ -10,7 +10,7 @@ import (
     "strings"
 )
 
-var templates = template.Must(template.ParseFiles("static/index.html", "pages/result.html"))
+var templates = template.Must(template.ParseFiles("templates/index.html", "templates/result.html"))
 
 func main() {
     // Serve static files from the 'static' directory

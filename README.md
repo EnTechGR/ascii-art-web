@@ -4,18 +4,22 @@
 ASCII Art Web is a web server that lets you generate ASCII art from text input using different banners (fonts). Users can input text, select a banner style, and see the ASCII art representation on the web.
 
 ## Authors
-- Your Name
+- Marinos Kouvaras
+- Ypatios Chaniotakos
 
-## Usage
+## Usage: how to run
 To run the server:
 ```bash
 go run main.go
 ```
+
+## Implementation Details
+The server uses Go's net/http package to handle requests. ASCII art generation is based on ASCII banner fonts. Each font is stored in a text file and read dynamically based on user selection. On the execution algorithm parses the line number for each character of the text and after it builds an eight (8) line ascii art forming the text inserted.
 
 ## HTTP status codes
 ```
 <curl -i http://localhost:8080/> //Status 200 OK
 <curl -i http://localhost:8080/> //Status 200 OK
 <curl -X POST -d "banner=standard" http://localhost:8080/ascii-art -i> //Status 400 Bad Request
-<curl -X POST -d "text=Hello&banner=heroe" http://localhost:8080/ascii-art -i>
+<curl -X POST -d "text=Hello&banner=heroe" http://localhost:8080/ascii-art -i> //Internal Server Error, for unhandled errors.
 ```
