@@ -26,9 +26,9 @@ The server uses Go's net/http package to handle requests. ASCII art generation i
 
 ## API
 - ui
-'''bash
-<http://localhost:8080/static/api.html?text=zcxvxzcv&banner=shadow>
-'''
+```
+<http://localhost:8080/static/api.html>
+```
 - CLI
 ```
 curl -X POST -H "Content-Type: application/json" \
