@@ -12,7 +12,7 @@ import (
 )
 
 
-var templates = template.Must(template.ParseFiles("templates/index.html", "templates/result.html"))
+var templates = template.Must(template.ParseFiles("templates/index.html", "templates/result.html", "templates/errors.html"))
 
 func main() {
     // Serve static files from the 'static' directory
@@ -31,26 +31,23 @@ func main() {
 
 // Home handler for displaying the form
 func homeHandler(w http.ResponseWriter, r *http.Request) {
-    // Check for unsupported paths
     if r.URL.Path != "/" {
-        http.NotFound(w, r) // 404 Not Found
+        renderErrorTemplate(w, http.StatusNotFound, "Page Not Found")
         return
     }
-    // Handle only GET requests
     if r.Method != http.MethodGet {
-        http.Error(w, "Invalid request method", http.StatusMethodNotAllowed) // 405 Method Not Allowed
+        renderErrorTemplate(w, http.StatusMethodNotAllowed, "Method Not Allowed")
         return
     }
-    // Render the index page template
     if err := templates.ExecuteTemplate(w, "index.html", nil); err != nil {
-        http.Error(w, "Error rendering template", http.StatusInternalServerError) // 500 Internal Server Error
+        renderErrorTemplate(w, http.StatusInternalServerError, "Error rendering template")
     }
 }
 
 // Handler for generating ASCII art
 func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
     if r.Method != http.MethodPost {
-        http.Error(w, "Invalid request method", http.StatusMethodNotAllowed) // 405 Method Not Allowed
+        renderErrorTemplate(w, http.StatusMethodNotAllowed, "Method Not Allowed")
         return
     }
 
@@ -58,28 +55,25 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
     banner := r.FormValue("banner")
 
     if text == "" || banner == "" {
-        http.Error(w, "Missing text or banner", http.StatusBadRequest) // 400 Bad Request
+        renderErrorTemplate(w, http.StatusBadRequest, "Missing text or banner")
         return
     }
 
-    // Use the banner file to generate ASCII art
     fontFile := fmt.Sprintf("banners/%s.txt", banner)
     result, err := printAsciiArt(text, fontFile)
     if err != nil {
-        http.Error(w, fmt.Sprintf("Error generating ASCII art: %v", err), http.StatusInternalServerError) // 500 Internal Server Error
+        renderErrorTemplate(w, http.StatusInternalServerError, fmt.Sprintf("Error generating ASCII art: %v", err))
         return
     }
 
-    // Pass the ASCII art result to the result page template
     data := struct {
         AsciiArt string
     }{
         AsciiArt: strings.Join(result, "\n"),
     }
 
-    // Render the result page
     if err := templates.ExecuteTemplate(w, "result.html", data); err != nil {
-        http.Error(w, "Error rendering result", http.StatusInternalServerError) // 500 Internal Server Error
+        renderErrorTemplate(w, http.StatusInternalServerError, "Error rendering result")
     }
 }
 
@@ -203,4 +197,24 @@ func getAsciiArtForLetter(file *os.File, letter rune) ([]string, error) {
     }
 
     return asciiArt, nil
+}
+
+// renderErrorTemplate renders the errors.html template with a status code and message
+func renderErrorTemplate(w http.ResponseWriter, statusCode int, message string) {
+    // Set the status code in the HTTP response
+    w.WriteHeader(statusCode)
+
+    // Define the data to pass to the template
+    data := struct {
+        StatusCode int
+        Message    string
+    }{
+        StatusCode: statusCode,
+        Message:    message,
+    }
+
+    // Render the errors.html template
+    if err := templates.ExecuteTemplate(w, "errors.html", data); err != nil {
+        http.Error(w, "Error rendering error page", http.StatusInternalServerError)
+    }
 }
